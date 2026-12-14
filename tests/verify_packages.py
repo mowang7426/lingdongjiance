@@ -101,12 +101,14 @@ def main():
                     assert len(slices)==2 and {s['cpu'] for s in slices}=={'0x100000c'}
                     assert {s['subtype'] for s in slices}=={'0x0','0x80000002'}
                     macho[str(path.relative_to(stage))]=slices
-            assert len(macho)==10 and any('SBCPUPrefs.bundle/SBCPUPrefs' in x for x in macho)
+            assert len(macho)==7 and any('SBCPUPrefs.bundle/SBCPUPrefs' in x for x in macho)
+            assert not any('insulation' in x.lower() or 'insulationcc' in x.lower() for x in macho)
             filters={}
             for path in files:
                 if path.suffix=='.plist' and path.parent.name=='DynamicLibraries':
                     filters[str(path.relative_to(stage))]=plistlib.loads(path.read_bytes())
-            assert len(filters)==5,(scheme,list(filters))
+            assert len(filters)==4,(scheme,list(filters))
+            assert not any('insulation' in x.lower() for x in filters),(scheme,list(filters))
             assert filters[prefix+'Library/MobileSubstrate/DynamicLibraries/SBCPUFloating.plist']['Filter']['Bundles']==['com.apple.springboard','com.apple.Preferences','com.apple.settings.BatteryUsageUI']
             licenses=[p for p in files if p.name=='LICENSE.TrollSpeed']; assert len(licenses)==1
             assert licenses[0].read_bytes()==(pathlib.Path(__file__).resolve().parents[1]/'LICENSE.TrollSpeed').read_bytes()
