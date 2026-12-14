@@ -151,16 +151,10 @@ jobs:
             tests/text_only_color.m -o "$TMP_TEXT/color-cxx"
           "$TMP_TEXT/color-cxx"
 
-      - name: Insulation integration and settings navigation
+      - name: Settings navigation without Insulation integration
         run: |
-          python3 tests/thermal_removed.py
+          python3 tests/insulation_removed.py
           python3 tests/preferences_navigation.py
-          python3 tests/insulation_sync.py
-          TMP_THERMAL=$(mktemp -d)
-          python3 tests/thermal_specifier_binding.py --emit-native "$TMP_THERMAL/thermal.m"
-          clang -fobjc-arc -framework Foundation -Wall -Wextra -Werror \
-            "$TMP_THERMAL/thermal.m" -o "$TMP_THERMAL/thermal"
-          "$TMP_THERMAL/thermal" "$GITHUB_WORKSPACE/sbcpuprefs/Resources/Root.plist"
 
       - name: Native respring policy regression
         run: python3 tests/respring_native_policy.py
@@ -279,7 +273,7 @@ jobs:
           cp "$ROOTHIDE_DEB" "build/LingDongMonitor-$VERSION-${GITHUB_SHA:0:12}-roothide.deb"
 
       - name: Verify Rootless/RootHide DEBs, Mach-O slices and page hashes
-        run: python3 tests/verify_packages.py --build-dir build --version 5.09+mem6
+        run: python3 tests/verify_packages.py --build-dir build --version 5.09+mem7
 
       - name: Verify preference bundle is packaged
         run: |
@@ -289,7 +283,7 @@ jobs:
             dpkg-deb -c "$deb" | grep -E 'PreferenceBundles/SBCPUPrefs\.bundle|PreferenceLoader/Preferences/SBCPUPrefs\.plist'
             STAGED_ICONS=$(mktemp -d)
             dpkg-deb -x "$deb" "$STAGED_ICONS"
-            python3 tests/thermal_removed.py --staged "$STAGED_ICONS"
+            python3 tests/insulation_removed.py --staged "$STAGED_ICONS"
             python3 tests/panel_branding.py --staged "$STAGED_ICONS"
             python3 tests/preferences_navigation.py --staged "$STAGED_ICONS"
             python3 tests/text_only_mode.py --staged "$STAGED_ICONS"
@@ -301,7 +295,7 @@ jobs:
       - name: Upload DEB packages and package verification
         uses: actions/upload-artifact@v4
         with:
-          name: LingDongMonitor-5.09-mem6
+          name: LingDongMonitor-5.09-mem7
           path: |
             build/*.deb
             build/VERIFICATION.json
@@ -312,5 +306,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mem6-UIKit-fixture
+          name: mem7-UIKit-fixture
           path: test-output/

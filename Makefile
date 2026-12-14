@@ -92,16 +92,4 @@ after-stage::
 	$(ECHO_NOTHING)chmod 0755 "$(THEOS_STAGING_DIR)/DEBIAN/prerm"$(ECHO_END)
 	$(ECHO_NOTHING)mkdir -p "$(THEOS_STAGING_DIR)/Library/MobileSubstrate/DynamicLibraries"$(ECHO_END)
 	$(ECHO_NOTHING)cp "$(THEOS_PROJECT_DIR)/SBCPULiquidGlassBackboardd/SBCPULiquidGlassBackboardd.plist" "$(THEOS_STAGING_DIR)/Library/MobileSubstrate/DynamicLibraries/SBCPULiquidGlassBackboardd.plist"$(ECHO_END)
-	# Insulation 0.1.38.1 runtime components, shipped inside the SBCPU package.
-	$(ECHO_NOTHING)mkdir -p "$(THEOS_STAGING_DIR)/Library/MobileSubstrate/DynamicLibraries"$(ECHO_END)
-	$(ECHO_NOTHING)cp "$(THEOS_PROJECT_DIR)/InsulationPayload/Library/MobileSubstrate/DynamicLibraries/insulation.dylib" "$(THEOS_STAGING_DIR)/Library/MobileSubstrate/DynamicLibraries/insulation.dylib"$(ECHO_END)
-	$(ECHO_NOTHING)cp "$(THEOS_PROJECT_DIR)/InsulationPayload/Library/MobileSubstrate/DynamicLibraries/insulation.plist" "$(THEOS_STAGING_DIR)/Library/MobileSubstrate/DynamicLibraries/insulation.plist"$(ECHO_END)
-	$(ECHO_NOTHING)mkdir -p "$(THEOS_STAGING_DIR)/Library/ControlCenter/Bundles/InsulationCC.bundle"$(ECHO_END)
-	$(ECHO_NOTHING)cp "$(THEOS_PROJECT_DIR)/InsulationPayload/Library/ControlCenter/Bundles/InsulationCC.bundle/Info.plist" "$(THEOS_STAGING_DIR)/Library/ControlCenter/Bundles/InsulationCC.bundle/Info.plist"$(ECHO_END)
-	$(ECHO_NOTHING)cp "$(THEOS_PROJECT_DIR)/InsulationPayload/Library/ControlCenter/Bundles/InsulationCC.bundle/InsulationCC" "$(THEOS_STAGING_DIR)/Library/ControlCenter/Bundles/InsulationCC.bundle/InsulationCC"$(ECHO_END)
-	$(ECHO_NOTHING)cp "$(THEOS_PROJECT_DIR)/InsulationPayload/Library/ControlCenter/Bundles/InsulationCC.bundle/SettingsIcon.png" "$(THEOS_STAGING_DIR)/Library/ControlCenter/Bundles/InsulationCC.bundle/SettingsIcon.png"$(ECHO_END)
-	$(ECHO_NOTHING)mkdir -p "$(THEOS_STAGING_DIR)/usr/bin"$(ECHO_END)
-	$(ECHO_NOTHING)cp "$(THEOS_PROJECT_DIR)/InsulationPayload/usr/bin/insulationctl" "$(THEOS_STAGING_DIR)/usr/bin/insulationctl"$(ECHO_END)
-	$(ECHO_NOTHING)chmod 0755 "$(THEOS_STAGING_DIR)/usr/bin/insulationctl"$(ECHO_END)
-	$(ECHO_NOTHING)ln -sf insulationctl "$(THEOS_STAGING_DIR)/usr/bin/ins"$(ECHO_END)
 
